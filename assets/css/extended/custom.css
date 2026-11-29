@@ -158,3 +158,55 @@ body {
   background: var(--tertiary);
   border-color: var(--secondary);
 }
+
+/* Header Language Toggle Switcher */
+.logo-switches {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.nav-sep {
+  opacity: 0.3;
+  font-size: 0.85rem;
+  margin: 0 0.1rem;
+}
+
+.lang-switch-toggle {
+  display: flex;
+  align-items: center;
+}
+
+.lang-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--entry);
+  color: var(--primary) !important;
+  text-decoration: none !important;
+  line-height: 1;
+  transition: all 0.15s ease;
+}
+
+.lang-toggle-btn:hover {
+  border-color: var(--secondary);
+  background: var(--tertiary);
+}
+
+.lang-toggle-badge {
+  font-size: 0.7rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 3px;
+  background: var(--theme);
+  color: var(--secondary);
+}
+
+.lang-toggle-text {
+  font-size: 0.8rem;
+  color: var(--primary);
+}
