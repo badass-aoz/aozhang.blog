@@ -18,6 +18,8 @@ enableRobotsTXT = true
 [taxonomies]
   category = 'categories'
   tag = 'tags'
+  lang = 'languages'
+  series = 'series'
 
 [markup]
   [markup.goldmark]
@@ -41,7 +43,9 @@ enableRobotsTXT = true
   ShowRssButtonInSectionTermList = true
   ShowToc = true
   TocOpen = false
-  ShowShareButtons = false
+  ShowShareButtons = true
+  ShareButtons = ["x", "linkedin", "reddit", "telegram"]
+  images = ["/og-image.png"]
   comments = true
 
   [params.homeInfoParams]

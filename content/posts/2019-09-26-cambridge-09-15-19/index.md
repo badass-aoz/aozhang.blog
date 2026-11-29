@@ -8,6 +8,8 @@ categories:
 - Travel | 惶如丧犬
 tags: []
 lang: zh
+languages:
+  - "中文"
 draft: false
 comments: true
 wp_id: 244

@@ -8,6 +8,8 @@ categories:
 - Board Games | 翻手为云
 tags: []
 lang: en
+languages:
+  - "English"
 draft: false
 comments: true
 wp_id: 1550

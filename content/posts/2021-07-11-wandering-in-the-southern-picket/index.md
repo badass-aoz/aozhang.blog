@@ -8,6 +8,8 @@ categories:
 - Mountains | 三川望尽
 tags: []
 lang: zh
+languages:
+  - "中文"
 draft: false
 comments: true
 wp_id: 912

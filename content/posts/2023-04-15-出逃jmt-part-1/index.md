@@ -9,6 +9,10 @@ categories:
 tags:
 - JMT
 lang: zh
+series:
+  - "出逃 JMT"
+languages:
+  - "中文"
 draft: false
 comments: true
 wp_id: 1158

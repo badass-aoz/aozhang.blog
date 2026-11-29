@@ -13,6 +13,10 @@ tags:
 - project-management
 - technology
 lang: en
+series:
+  - "ProdSec & Engineering Interview Guide"
+languages:
+  - "English"
 draft: false
 comments: true
 wp_id: 1854

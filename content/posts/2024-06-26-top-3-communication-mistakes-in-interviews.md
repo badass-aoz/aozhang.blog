@@ -13,6 +13,10 @@ tags:
 - job-interview
 - job-search
 lang: en
+series:
+  - "ProdSec & Engineering Interview Guide"
+languages:
+  - "English"
 draft: false
 comments: true
 wp_id: 1390

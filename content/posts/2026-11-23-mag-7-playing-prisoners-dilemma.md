@@ -22,6 +22,8 @@ tags:
   - "vendor-financing"
   - "capital-cycles"
 lang: "en"
+languages:
+  - "English"
 draft: false
 comments: true
 description: "Why Big Tech Can't Stop Burning Cash — and How to Read True Free Cash Flow"

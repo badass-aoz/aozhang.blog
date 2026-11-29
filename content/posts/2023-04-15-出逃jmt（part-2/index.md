@@ -8,6 +8,10 @@ categories:
 - Mountains | 三川望尽
 tags: []
 lang: zh
+series:
+  - "出逃 JMT"
+languages:
+  - "中文"
 draft: false
 comments: true
 wp_id: 1169

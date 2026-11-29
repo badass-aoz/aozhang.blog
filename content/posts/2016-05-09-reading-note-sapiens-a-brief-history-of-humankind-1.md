@@ -8,6 +8,10 @@ categories:
 - Books | 破卷千万
 tags: []
 lang: en
+series:
+  - "《人类简史》读记"
+languages:
+  - "English"
 draft: false
 comments: true
 wp_id: 30

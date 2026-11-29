@@ -9,6 +9,8 @@ categories:
 - quote
 tags: []
 lang: en
+languages:
+  - "English"
 draft: false
 comments: true
 wp_id: 458

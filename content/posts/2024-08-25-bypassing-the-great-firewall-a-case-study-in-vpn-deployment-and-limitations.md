@@ -8,6 +8,8 @@ categories:
 - Occupation | 营营
 tags: []
 lang: en
+languages:
+  - "English"
 draft: false
 comments: true
 wp_id: 1587

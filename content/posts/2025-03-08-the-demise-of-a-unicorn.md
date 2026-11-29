@@ -13,6 +13,8 @@ tags:
 - startups
 - technology
 lang: en
+languages:
+  - "English"
 draft: false
 comments: true
 wp_id: 2083

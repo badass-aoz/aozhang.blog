@@ -17,6 +17,8 @@ tags:
 - t-bill
 - tips
 lang: en
+languages:
+  - "English"
 draft: false
 comments: true
 wp_id: 2145

@@ -1,0 +1,55 @@
+{{- with site.Params.homeInfoParams }}
+<article class="first-entry home-info">
+    <header class="entry-header">
+        <h1>{{ .Title | markdownify }}</h1>
+    </header>
+    <div class="entry-content md-content">
+        {{ $opts := dict "display" "block" }}
+        {{ .Content | $.Page.RenderString $opts }}
+
+        {{/* Curated Categories Showcase Grid */}}
+        <div class="category-curated-section">
+            <div class="category-curated-grid">
+                <a href="/categories/scribble--荒唐言/" class="category-tile">
+                    <span class="category-tile-icon">✍️</span>
+                    <span class="category-tile-title">荒唐言</span>
+                    <span class="category-tile-desc">宏观博弈 · 商业周期 · 随笔</span>
+                </a>
+                <a href="/categories/mountains--三川望尽/" class="category-tile">
+                    <span class="category-tile-icon">🏔️</span>
+                    <span class="category-tile-title">三川望尽</span>
+                    <span class="category-tile-desc">雪山攀登 · 荒原行记 · 边界</span>
+                </a>
+                <a href="/categories/occupation--营营/" class="category-tile">
+                    <span class="category-tile-icon">🛡️</span>
+                    <span class="category-tile-title">营营</span>
+                    <span class="category-tile-desc">信息安全 · ProdSec · 职场</span>
+                </a>
+                <a href="/categories/books--破卷千万/" class="category-tile">
+                    <span class="category-tile-icon">📖</span>
+                    <span class="category-tile-title">破卷千万</span>
+                    <span class="category-tile-desc">读书笔记 · 认知框架 · 历史</span>
+                </a>
+                <a href="/categories/travel--惶如丧犬/" class="category-tile">
+                    <span class="category-tile-icon">🧭</span>
+                    <span class="category-tile-title">惶如丧犬</span>
+                    <span class="category-tile-desc">世界漫游 · 异乡一瞥</span>
+                </a>
+                <a href="/categories/board-games--翻手为云/" class="category-tile">
+                    <span class="category-tile-icon">🎲</span>
+                    <span class="category-tile-title">翻手为云</span>
+                    <span class="category-tile-desc">桌游机制 · 认知模型 · 极客</span>
+                </a>
+            </div>
+            <div class="category-filter-bar">
+                <span class="filter-label">语言视角:</span>
+                <a href="/languages/english/" class="filter-pill">English Essays (49)</a>
+                <a href="/languages/中文/" class="filter-pill">中文文章 (94)</a>
+            </div>
+        </div>
+    </div>
+    <footer class="entry-footer">
+        {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
+    </footer>
+</article>
+{{- end -}}

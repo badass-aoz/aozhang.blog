@@ -13,6 +13,8 @@ tags:
 - inflation
 - investing
 lang: en
+languages:
+  - "English"
 draft: false
 comments: true
 wp_id: 2118

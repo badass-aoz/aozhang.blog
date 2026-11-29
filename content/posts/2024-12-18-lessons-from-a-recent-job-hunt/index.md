@@ -13,6 +13,8 @@ tags:
 - job-interview
 - job-search
 lang: en
+languages:
+  - "English"
 draft: false
 comments: true
 wp_id: 1880

@@ -13,6 +13,8 @@ tags:
 - investing
 - technology
 lang: en
+languages:
+  - "English"
 draft: false
 comments: true
 wp_id: 2136
