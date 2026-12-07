@@ -71,7 +71,7 @@ enableRobotsTXT = true
     keys = ['title', 'permalink', 'summary', 'content']
 
   [params.waline]
-    serverURL = 'https://aozhang-blog-waline.vercel.app'
+    serverURL = 'https://waline.aozhang.blog'
     reaction = true
     pageview = false
     turnstileKey = '0x4AAAAAAGNOEe0_7VwQolgn'
