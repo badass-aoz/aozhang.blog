@@ -210,3 +210,239 @@ body {
   font-size: 0.8rem;
   color: var(--primary);
 }
+
+/* Email & RSS Subscription Box */
+.subscribe-box {
+  margin: 2rem 0 1.5rem 0;
+  padding: 1.35rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--entry);
+}
+
+.subscribe-box--compact {
+  margin: 2.25rem 0 1.25rem 0;
+  padding: 1.15rem 1.3rem;
+}
+
+.subscribe-header {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--primary);
+  margin-bottom: 0.45rem;
+}
+
+.subscribe-desc {
+  margin: 0 0 0.95rem 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--secondary);
+}
+
+.subscribe-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.subscribe-input {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 0.58rem 0.8rem;
+  font-size: 0.95rem;
+  color: var(--primary);
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.subscribe-input:focus {
+  border-color: var(--secondary);
+}
+
+.subscribe-btn {
+  padding: 0.58rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--theme);
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+}
+
+.subscribe-btn:hover {
+  opacity: 0.88;
+}
+
+.subscribe-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.subscribe-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.subscribe-turnstile {
+  margin-top: 0.75rem;
+  min-height: 0;
+}
+
+.subscribe-status {
+  margin: 0.65rem 0 0 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--secondary);
+}
+
+.subscribe-status:empty {
+  display: none;
+}
+
+.subscribe-status--ok {
+  color: #1a7f37;
+}
+
+.subscribe-status--err {
+  color: #cf222e;
+}
+
+html[data-theme="dark"] .subscribe-status--ok {
+  color: #3fb950;
+}
+
+html[data-theme="dark"] .subscribe-status--err {
+  color: #f85149;
+}
+
+.subscribe-banner {
+  margin: 0 0 1rem 0;
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  color: var(--primary);
+}
+
+.subscribe-banner--confirmed {
+  border-color: #1a7f37;
+  color: #1a7f37;
+}
+
+.subscribe-banner--error {
+  border-color: #cf222e;
+  color: #cf222e;
+}
+
+html[data-theme="dark"] .subscribe-banner--confirmed {
+  border-color: #3fb950;
+  color: #3fb950;
+}
+
+html[data-theme="dark"] .subscribe-banner--error {
+  border-color: #f85149;
+  color: #f85149;
+}
+
+.subscribe-meta {
+  margin: 0.75rem 0 0 0;
+  font-size: 0.82rem;
+  color: var(--secondary);
+}
+
+.subscribe-meta a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* RSS Card on /subscribe/ */
+.rss-card {
+  margin: 1.5rem 0 2.5rem 0;
+  padding: 1.35rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--entry);
+}
+
+.rss-card-title {
+  margin: 0 0 0.45rem 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.rss-card-desc {
+  margin: 0 0 1rem 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--secondary);
+}
+
+.rss-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.rss-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--theme);
+  flex-wrap: wrap;
+}
+
+.rss-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.rss-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.rss-url {
+  font-size: 0.8rem;
+  color: var(--secondary);
+  word-break: break-all;
+}
+
+.rss-copy-btn {
+  padding: 0.32rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease;
+}
+
+.rss-copy-btn:hover {
+  border-color: var(--secondary);
+}

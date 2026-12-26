@@ -41,6 +41,7 @@ enableRobotsTXT = true
   ShowBreadCrumbs = true
   ShowCodeCopyButtons = true
   ShowRssButtonInSectionTermList = true
+  ShowFullTextinRSS = true
   ShowToc = true
   TocOpen = false
   ShowShareButtons = true
@@ -77,6 +78,11 @@ enableRobotsTXT = true
     turnstileKey = '0x4AAAAAAGNOEe0_7VwQolgn'
     placeholder = 'Leave a comment (no login required) / 欢迎留言（无需登录）...'
 
+  [params.subscribe]
+    enabled = true
+    endpoint = '/api/subscribe'
+    turnstileKey = '0x4AAAAAAGNOEe0_7VwQolgn'
+
 [[menu.main]]
   identifier = 'posts'
   name = 'Posts'
@@ -106,3 +112,9 @@ enableRobotsTXT = true
   name = 'Search'
   url = '/search/'
   weight = 50
+
+[[menu.main]]
+  identifier = 'subscribe'
+  name = 'Subscribe'
+  url = '/subscribe/'
+  weight = 60

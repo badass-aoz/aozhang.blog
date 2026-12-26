@@ -19,3 +19,6 @@
     </div>
   {{- end }}
 {{- end }}
+{{- if and (eq .Section "posts") site.Params.subscribe.enabled (ne .Params.hideSubscribe true) }}
+  {{- partial "subscribe_box.html" (dict "page" . "compact" true "showStatusBanner" false) }}
+{{- end }}

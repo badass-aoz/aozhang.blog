@@ -1,0 +1,245 @@
+{{- $compact := false -}}
+{{- $showStatusBanner := false -}}
+{{- if reflect.IsMap . -}}
+  {{- $compact = .compact | default false -}}
+  {{- $showStatusBanner = .showStatusBanner | default false -}}
+{{- end -}}
+{{- $endpoint := site.Params.subscribe.endpoint | default "/api/subscribe" -}}
+{{- $turnstileKey := site.Params.subscribe.turnstileKey | default "" -}}
+<section class="subscribe-box{{ if $compact }} subscribe-box--compact{{ end }}" aria-label="Email subscription">
+  {{- if $showStatusBanner }}
+  <div class="subscribe-banner" data-subscribe-banner hidden role="status" aria-live="polite"></div>
+  {{- end }}
+  <div class="subscribe-header">📬 订阅更新 · Subscribe</div>
+  <p class="subscribe-desc">
+    新文章发布时邮件提醒，无广告、不刷屏，随时一键退订。<br>
+    Get new essays by email — no spam, one-click unsubscribe.
+  </p>
+  <form class="subscribe-form" data-subscribe-form data-endpoint="{{ $endpoint }}" data-turnstile-key="{{ $turnstileKey }}">
+    <div class="subscribe-hp" aria-hidden="true">
+      <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    </div>
+    <div class="subscribe-form-row">
+      <input
+        class="subscribe-input"
+        type="email"
+        name="email"
+        required
+        autocomplete="email"
+        inputmode="email"
+        placeholder="you@example.com"
+        aria-label="Email address"
+      >
+      <button class="subscribe-btn" type="submit">订阅 / Subscribe</button>
+    </div>
+    {{- if $turnstileKey }}
+    <div class="subscribe-turnstile" data-turnstile-slot></div>
+    {{- end }}
+    <p class="subscribe-status" data-subscribe-status aria-live="polite"></p>
+  </form>
+  {{- if $compact }}
+  <p class="subscribe-meta">
+    Or follow via <a href="/index.xml">RSS</a> · <a href="/subscribe/">More options / 更多订阅方式</a>
+  </p>
+  {{- end }}
+</section>
+<script>
+(() => {
+  if (window.__aozSubscribeInit) return;
+  window.__aozSubscribeInit = true;
+
+  let turnstileLoading = null;
+  function ensureTurnstile() {
+    if (window.turnstile && typeof window.turnstile.render === 'function') {
+      return Promise.resolve(window.turnstile);
+    }
+    if (turnstileLoading) return turnstileLoading;
+    turnstileLoading = new Promise((resolve, reject) => {
+      const existing = document.querySelector('script[src*="challenges.cloudflare.com/turnstile"]');
+      if (existing) {
+        const poll = () => {
+          if (window.turnstile && typeof window.turnstile.render === 'function') {
+            resolve(window.turnstile);
+          } else {
+            setTimeout(poll, 100);
+          }
+        };
+        existing.addEventListener('error', () => reject(new Error('turnstile_load_failed')), { once: true });
+        poll();
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.async = true;
+      script.defer = true;
+      script.onload = () => {
+        if (window.turnstile && typeof window.turnstile.render === 'function') {
+          resolve(window.turnstile);
+        } else {
+          reject(new Error('turnstile_unavailable'));
+        }
+      };
+      script.onerror = () => reject(new Error('turnstile_load_failed'));
+      document.head.appendChild(script);
+    });
+    turnstileLoading.catch(() => { turnstileLoading = null; });
+    return turnstileLoading;
+  }
+
+  function setStatus(el, msg, kind) {
+    if (!el) return;
+    el.textContent = msg || '';
+    el.classList.remove('subscribe-status--ok', 'subscribe-status--err');
+    if (kind === 'ok') el.classList.add('subscribe-status--ok');
+    if (kind === 'err') el.classList.add('subscribe-status--err');
+  }
+
+  function initBanner() {
+    const banner = document.querySelector('[data-subscribe-banner]');
+    if (!banner) return;
+    const params = new URLSearchParams(window.location.search);
+    const status = params.get('status');
+    const messages = {
+      confirmed: {
+        kind: 'confirmed',
+        text: '订阅已确认！感谢关注《野文 | Follow the Skyline》，新文章发布时将发信通知你。 / Subscription confirmed! You will receive an email when new essays are published.'
+      },
+      expired: {
+        kind: 'error',
+        text: '确认链接已过期（24 小时有效），请在下方重新提交订阅。 / This confirmation link has expired (valid for 24 hours). Please subscribe again below.'
+      },
+      invalid: {
+        kind: 'error',
+        text: '确认链接无效，请检查邮件链接或在下方重新订阅。 / This confirmation link is invalid. Please check the link or subscribe again below.'
+      },
+      error: {
+        kind: 'error',
+        text: '确认订阅时遇到临时错误，请稍后重试。 / Something went wrong while confirming your subscription. Please try again later.'
+      }
+    };
+    const info = status && messages[status];
+    if (!info) return;
+    banner.textContent = info.text;
+    banner.classList.add('subscribe-banner--' + info.kind);
+    banner.hidden = false;
+  }
+
+  function initForms() {
+    document.querySelectorAll('[data-subscribe-form]').forEach((form) => {
+      if (form.dataset.bound === '1') return;
+      form.dataset.bound = '1';
+
+      const endpoint = form.dataset.endpoint || '/api/subscribe';
+      const sitekey = form.dataset.turnstileKey || '';
+      const emailInput = form.querySelector('input[name="email"]');
+      const hpInput = form.querySelector('input[name="website"]');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const slot = form.querySelector('[data-turnstile-slot]');
+      const statusEl = form.querySelector('[data-subscribe-status]');
+
+      let widgetId = null;
+      let token = '';
+      let mounting = false;
+
+      function mountWidget() {
+        if (!sitekey || !slot || widgetId !== null || mounting) return Promise.resolve();
+        mounting = true;
+        return ensureTurnstile()
+          .then((ts) => {
+            const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+            widgetId = ts.render(slot, {
+              sitekey,
+              theme,
+              callback: (tok) => {
+                token = tok || '';
+                if (statusEl && statusEl.dataset.waitingTs === '1') {
+                  delete statusEl.dataset.waitingTs;
+                  setStatus(statusEl, '', '');
+                }
+              },
+              'expired-callback': () => { token = ''; },
+              'error-callback': () => {
+                token = '';
+                setStatus(statusEl, '人机验证加载失败，请刷新页面重试。 / Verification check failed. Please refresh and try again.', 'err');
+              }
+            });
+          })
+          .catch(() => {
+            setStatus(statusEl, '无法加载人机验证组件，请检查网络或广告拦截插件。 / Could not load verification widget.', 'err');
+          })
+          .finally(() => { mounting = false; });
+      }
+
+      if (emailInput) {
+        emailInput.addEventListener('focus', () => { mountWidget(); }, { once: true });
+      }
+
+      form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const email = emailInput ? emailInput.value.trim() : '';
+        if (!email) {
+          setStatus(statusEl, '请输入有效的邮箱地址。 / Please enter a valid email address.', 'err');
+          return;
+        }
+        if (sitekey && !token) {
+          await mountWidget();
+          if (statusEl) statusEl.dataset.waitingTs = '1';
+          setStatus(statusEl, '请先完成上方人机验证，然后再次点击订阅。 / Please complete the verification check above, then submit again.', '');
+          return;
+        }
+
+        const origLabel = submitBtn ? submitBtn.textContent : '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = '提交中… / Sending…';
+        }
+        setStatus(statusEl, '', '');
+
+        try {
+          const resp = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email,
+              turnstileToken: token,
+              website: hpInput ? hpInput.value : ''
+            })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || data.ok === false) {
+            throw new Error(data.error || '订阅失败，请稍后重试。 / Subscription failed. Please try again.');
+          }
+          setStatus(
+            statusEl,
+            data.message || '确认邮件已发送，请查收邮箱（如未收到请检查垃圾箱）。 / Confirmation email sent — please check your inbox.',
+            'ok'
+          );
+          if (emailInput) emailInput.value = '';
+          token = '';
+          if (window.turnstile && widgetId !== null) {
+            window.turnstile.reset(widgetId);
+          }
+        } catch (err) {
+          setStatus(statusEl, err.message || '网络错误，请稍后重试。 / Network error. Please try again.', 'err');
+          token = '';
+          if (window.turnstile && widgetId !== null) {
+            window.turnstile.reset(widgetId);
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = origLabel;
+          }
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => { initBanner(); initForms(); });
+  } else {
+    initBanner();
+    initForms();
+  }
+})();
+</script>

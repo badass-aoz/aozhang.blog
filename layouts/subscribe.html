@@ -1,0 +1,69 @@
+{{- define "main" }}
+
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- if .Description }}
+  <div class="post-description">
+    {{ .Description }}
+  </div>
+  {{- end }}
+</header>
+
+{{- partial "subscribe_box.html" (dict "page" . "compact" false "showStatusBanner" true) }}
+
+<section class="rss-card" aria-label="RSS Feeds">
+  <h2 class="rss-card-title">📡 RSS / 阅读器订阅</h2>
+  <p class="rss-card-desc">
+    已开启全文输出（Full-text RSS），可直接粘贴到 Feedly、NetNewsWire、Inoreader 或 Folo。
+  </p>
+  <ul class="rss-list">
+    <li class="rss-row">
+      <div class="rss-row-info">
+        <span class="rss-label">All Posts / 全部文章</span>
+        <a class="rss-url" href="/index.xml">https://aozhang.blog/index.xml</a>
+      </div>
+      <button type="button" class="rss-copy-btn" data-copy-url="https://aozhang.blog/index.xml">Copy</button>
+    </li>
+    <li class="rss-row">
+      <div class="rss-row-info">
+        <span class="rss-label">中文文章</span>
+        <a class="rss-url" href="/languages/%E4%B8%AD%E6%96%87/index.xml">https://aozhang.blog/languages/%E4%B8%AD%E6%96%87/index.xml</a>
+      </div>
+      <button type="button" class="rss-copy-btn" data-copy-url="https://aozhang.blog/languages/%E4%B8%AD%E6%96%87/index.xml">Copy</button>
+    </li>
+    <li class="rss-row">
+      <div class="rss-row-info">
+        <span class="rss-label">English Essays</span>
+        <a class="rss-url" href="/languages/english/index.xml">https://aozhang.blog/languages/english/index.xml</a>
+      </div>
+      <button type="button" class="rss-copy-btn" data-copy-url="https://aozhang.blog/languages/english/index.xml">Copy</button>
+    </li>
+  </ul>
+</section>
+
+<script>
+(() => {
+  document.querySelectorAll('.rss-copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const url = btn.dataset.copyUrl || '';
+      if (!url) return;
+      const orig = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(url);
+        btn.textContent = 'Copied!';
+      } catch {
+        const tmp = document.createElement('input');
+        tmp.value = url;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+        btn.textContent = 'Copied!';
+      }
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  });
+})();
+</script>
+
+{{- end }}{{/* end main */}}
